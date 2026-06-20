@@ -28,3 +28,14 @@ runs:
             pre-commit-${{ runner.os }}-${{ runner.arch }}
             pre-commit-${{ runner.os }}
             pre-commit
+
+    - name: Cache Prek
+      uses: actions/cache@v5
+      with:
+        path: ~/.cache/prek
+        key: prek-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.version }}-${{ hashFiles(inputs.pre_commit_config) }}
+        restore-keys: |
+            prek-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.version }}
+            prek-${{ runner.os }}-${{ runner.arch }}
+            prek-${{ runner.os }}
+            prek
