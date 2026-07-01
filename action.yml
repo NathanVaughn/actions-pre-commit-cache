@@ -19,7 +19,7 @@ runs:
       run: echo "version=$(python -c 'import platform;print(platform.python_version())')" >> $GITHUB_OUTPUT
 
     - name: Cache Pre-Commit
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.cache/pre-commit
         key: pre-commit-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.version }}-${{ hashFiles(inputs.pre_commit_config) }}
@@ -30,7 +30,7 @@ runs:
             pre-commit
 
     - name: Cache Prek
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.cache/prek
         key: prek-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.version }}-${{ hashFiles(inputs.pre_commit_config) }}
